@@ -322,6 +322,8 @@ void loop() {
           if (requestedState != lastSwitchState) {
               setShellyState(requestedState);
           }
+          // Clear request after executing so it does not persist across reboots
+          Firebase.deleteNode(fbdo, "/status/pump_switch_request");
       }
   }
 
