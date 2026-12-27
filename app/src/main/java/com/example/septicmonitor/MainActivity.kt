@@ -77,6 +77,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
@@ -122,6 +123,19 @@ class SepticViewModel : ViewModel() {
     init {
         println("SepticMonitor: Initializing Firebase connection...")
 
+        // Sign in first (anonymous), so the locked security rules let this phone in
+        val auth = FirebaseAuth.getInstance()
+        if (auth.currentUser != null) {
+            startListeners()
+        } else {
+            auth.signInAnonymously()
+                .addOnSuccessListener { startListeners() }
+                .addOnFailureListener { e -> println("SepticMonitor: Sign-in failed: ${e.message}") }
+        }
+    }
+
+    private fun startListeners() {
+        println("SepticMonitor: Signed in, UID = ${FirebaseAuth.getInstance().currentUser?.uid}")
         // Start listening to Firebase for real-time updates
         setupFirebaseListener()
         setupSettingsListener()

@@ -68,4 +68,5 @@ dependencies {
     // Firebase (Officially re-enabled!)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.database)
+    implementation(libs.firebase.auth)
 }
