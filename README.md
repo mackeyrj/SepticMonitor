@@ -44,7 +44,8 @@ A dual-purpose, solar-powered IoT system designed to monitor septic tank liquid 
 1. Install `TFT_eSPI`, `FirebaseESP32`, and `ArduinoJson` libraries.
 2. In `TFT_eSPI/User_Setup_Select.h`, ensure `Setup206_LilyGo_T_Display_S3.h` is the ONLY active setup.
 3. Configure `secrets.h` with your Wi-Fi and Firebase credentials.
-4. Set **USB CDC On Boot** to **Enabled** in the IDE Tools menu.
+4. Select **Tools > Board > esp32 > LilyGo T-Display-S3**. Choosing a plain ESP32 board (e.g. "ESP32 Dev Module") fails to compile with `'gpio_input_get' was not declared in this scope`.
+5. Set **USB CDC On Boot** to **Enabled** in the IDE Tools menu.
 
 ### Android
 1. Add your `google-services.json` to the `/app` folder.
